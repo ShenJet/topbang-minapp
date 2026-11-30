@@ -16,7 +16,7 @@
 const useCloud = true;
 
 // 云托管服务测试域名（与 cloudService 对应）
-const cloudBaseUrl = 'https://koa-43g1-345809-11-1529810308.sh.run.tcloudbase.com';
+const cloudBaseUrl = 'https://koa-k0pc-345809-11-1529810308.sh.run.tcloudbase.com';
 // 本地 Koa 服务地址；真机调试时改成电脑局域网 IP
 const localBaseUrl = 'http://127.0.0.1:3000';
 

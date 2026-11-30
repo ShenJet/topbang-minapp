@@ -98,7 +98,8 @@ const localBaseUrl = 'http://127.0.0.1:3000'; // 真机调试改成电脑局域�
 
 ```js
 const useCloud = true;
-const cloudBaseUrl = 'https://koa-43g1-345809-11-1529810308.sh.run.tcloudbase.com';
+const cloudBaseUrl = 'https://koa-k0pc-345809-11-1529810308.sh.run.tcloudbase.com';
+
 
 cloudEnv: 'prod-d9gqon58692ae91cf',
 cloudService: 'koa-43g1',
