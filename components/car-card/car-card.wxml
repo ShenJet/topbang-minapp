@@ -5,7 +5,14 @@
   hover-stay-time="60"
 >
   <view class="cover-wrap">
-    <image wx:if="{{vehicle.has_cover}}" class="cover" src="{{vehicle.cover_url}}" mode="aspectFill" lazy-load />
+    <image
+      wx:if="{{vehicle.has_cover && !broken}}"
+      class="cover"
+      src="{{imgSrc || vehicle.cover_url}}"
+      mode="aspectFill"
+      lazy-load
+      binderror="onImageError"
+    />
     <view wx:else class="cover-empty">
       <view class="empty-car"></view>
       <text>暂无实拍</text>

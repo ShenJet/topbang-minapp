@@ -117,7 +117,8 @@ assetBaseUrl: useCloud ? cloudBaseUrl : localBaseUrl
 说明：
 
 - API 请求走 `wx.cloud.callContainer`，请求头带 `X-WX-SERVICE`，不占用小程序 request 合法域名
-- 图片通过 `<image src="{{cover_url}}">` 加载；后端默认返回 `/api/uploads/:id`，由 `assetBaseUrl` 拼成云托管域名下的 HTTPS 地址。若后端配置了 `COS_PUBLIC_BASE_URL`，会直接返回 COS/CDN 的绝对地址
+- 图片通过 `<image>` 加载；后端默认返回 `/api/uploads/:id`，由 `assetBaseUrl` 拼成云托管域名下的 HTTPS 地址。该地址现在返回长边 1080 的中图（约 150–250KB），原图需 `/api/uploads/:id/orig`
+- 列表卡片 `components/car-card` 优先用 `cover_thumb`（长边 480，约 35KB），缺失或加载失败自动回退 `cover_url`（中图），再失败显示占位图
 - 若改用 HTTP 回退，或出现 COS/CDN 绝对图片地址，需要在小程序后台配置 request 合法域名与 downloadFile 合法域名
 - 若图片地址是 `cos.ap-shanghai.myqcloud.com` 且返回 403，说明桶是私有读；请清空 `COS_PUBLIC_BASE_URL` 改用后端代理，或把桶设为公有读 / 绑定 CDN 域名
 - 若图片地址是云托管域名但返回 502，检查后端日志中的 `[uploads] COS 读取失败`，以及 `COS_USE_OPEN_API` 与开放接口服务是否配置正确

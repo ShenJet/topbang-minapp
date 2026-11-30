@@ -12,6 +12,8 @@ function normalizeVehicle(raw) {
   const rawImages = Array.isArray(raw.images) ? raw.images : [];
   const images = rawImages.map(assetUrl).filter(Boolean);
   const cover = raw.cover ? assetUrl(raw.cover) : images[0] || '';
+  // 列表卡片用的小图（后端生成，长边 480）；缺失时回退 cover（cover 本身已是 1080 中图）
+  const coverThumb = raw.cover_thumb ? assetUrl(raw.cover_thumb) : '';
   const price = splitPrice(raw.price);
   const region = raw.license_region || '牌照待定';
   const year = raw.year ? `${raw.year}款` : '年款待录入';
@@ -22,6 +24,8 @@ function normalizeVehicle(raw) {
   return Object.assign({}, raw, {
     images_full: images,
     cover_url: cover,
+    cover_thumb_url: coverThumb,
+    list_cover_url: coverThumb || cover,
     has_cover: !!cover,
     price_text: formatPrice(raw.price),
     price_num: price.num,
