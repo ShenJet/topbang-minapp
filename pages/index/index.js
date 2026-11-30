@@ -1,6 +1,6 @@
 const app = getApp();
 const config = require('../../config');
-const { request } = require('../../utils/request');
+const { request, assetUrl } = require('../../utils/request');
 const { normalizeVehicle } = require('../../utils/mapper');
 const favorites = require('../../utils/favorites');
 const {
@@ -9,6 +9,22 @@ const {
   filterLabels,
   toQuery
 } = require('../../utils/options');
+
+
+/**
+ * 公告富文本：把后端保存的相对图片地址补成 HTTPS，并约束图片不超出弹窗宽度。
+ * 小程序 rich-text 不支持外部样式，只能把 style 写进节点里。
+ */
+function formatAnnouncement(html) {
+  return String(html || '').replace(/<img\b[^>]*>/gi, (tag) => {
+    const srcMatch = tag.match(/\bsrc\s*=\s*("([^"]*)"|'([^']*)'|([^\s>]+))/i);
+    const src = srcMatch ? (srcMatch[2] || srcMatch[3] || srcMatch[4] || '') : '';
+    if (!src) return '';
+    const altMatch = tag.match(/\balt\s*=\s*("([^"]*)"|'([^']*)')/i);
+    const alt = altMatch ? (altMatch[2] || altMatch[3] || '') : '';
+    return `<img src="${assetUrl(src)}" alt="${alt}" style="max-width:100%;height:auto;display:block;margin:10px 0;border-radius:8px;" />`;
+  });
+}
 
 Page({
   data: {
@@ -33,7 +49,12 @@ Page({
     loadingMore: false,
 
     boardTitle: '全部在售',
-    sortText: '按更新时间倒序'
+    sortText: '按更新时间倒序',
+
+    announcementVisible: false,
+    announcementLoaded: false,
+    announcementHtml: '',
+    announcementUpdated: ''
   },
 
   onLoad() {
@@ -41,6 +62,7 @@ Page({
     this.searchTimer = null;
     this.loadConfig(false);
     this.loadFacets();
+    this.loadAnnouncement();
     this.loadVehicles(true);
   },
 
@@ -64,6 +86,7 @@ Page({
     Promise.all([
       this.loadConfig(true),
       this.loadFacets(),
+      this.loadAnnouncement(),
       this.loadVehicles(true)
     ]).then(() => {
       wx.stopPullDownRefresh();
@@ -133,6 +156,32 @@ Page({
         // 筛选项加载失败不阻塞主列表
       });
   },
+
+  loadAnnouncement() {
+    return request({ path: '/api/announcement' })
+      .then((data) => {
+        const exists = !!(data && data.exists);
+        this.setData({
+          announcementLoaded: true,
+          announcementHtml: exists ? formatAnnouncement(data.content) : '',
+          announcementUpdated: exists && data.updated_at ? String(data.updated_at).slice(0, 10) : ''
+        });
+      })
+      .catch(() => {
+        this.setData({ announcementLoaded: true });
+      });
+  },
+
+  onAnnouncement() {
+    if (!this.data.announcementLoaded) this.loadAnnouncement();
+    this.setData({ announcementVisible: true });
+  },
+
+  closeAnnouncement() {
+    this.setData({ announcementVisible: false });
+  },
+
+  noop() {},
 
   loadVehicles(reset) {
     if (!reset && (this.data.loadingMore || !this.data.hasMore)) {

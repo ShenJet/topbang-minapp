@@ -492,3 +492,104 @@
   font-size: 20rpx;
   letter-spacing: 0.4rpx;
 }
+
+/* ---------- 公告入口与弹窗 ---------- */
+.stat-tap {
+  position: relative;
+}
+
+.stat-tap:active {
+  opacity: 0.75;
+}
+
+.ann-mask {
+  position: fixed;
+  left: 0;
+  right: 0;
+  top: 0;
+  bottom: 0;
+  z-index: 999;
+  display: flex;
+  align-items: flex-end;
+  background: rgba(6, 18, 30, 0.55);
+}
+
+.ann-sheet {
+  width: 100%;
+  max-height: 78vh;
+  padding: 30rpx 32rpx calc(24rpx + env(safe-area-inset-bottom));
+  border-radius: 28rpx 28rpx 0 0;
+  background: #ffffff;
+  display: flex;
+  flex-direction: column;
+  animation: ann-up 200ms ease-out;
+}
+
+@keyframes ann-up {
+  from { transform: translateY(40rpx); opacity: 0.6; }
+  to { transform: translateY(0); opacity: 1; }
+}
+
+.ann-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  padding-bottom: 18rpx;
+  border-bottom: 1rpx solid #eef2f6;
+}
+
+.ann-title {
+  color: #1b2733;
+  font-size: 32rpx;
+  font-weight: 700;
+}
+
+.ann-date {
+  margin-top: 6rpx;
+  color: #98a6b5;
+  font-size: 20rpx;
+}
+
+.ann-close {
+  width: 52rpx;
+  height: 52rpx;
+  line-height: 48rpx;
+  text-align: center;
+  color: #8d9bab;
+  font-size: 36rpx;
+}
+
+.ann-body {
+  flex: 1;
+  max-height: 58vh;
+  margin: 18rpx 0 8rpx;
+}
+
+.ann-body rich-text {
+  color: #384756;
+  font-size: 27rpx;
+  line-height: 1.75;
+  word-break: break-word;
+}
+
+.ann-empty {
+  padding: 70rpx 0;
+  color: #9aa8b6;
+  font-size: 26rpx;
+  text-align: center;
+}
+
+.ann-action {
+  margin-top: 12rpx;
+  padding: 20rpx 0;
+  border-radius: 999rpx;
+  background: linear-gradient(135deg, #07c160, #06ad56);
+  color: #ffffff;
+  font-size: 28rpx;
+  font-weight: 600;
+  text-align: center;
+}
+
+.ann-action:active {
+  opacity: 0.85;
+}

@@ -41,7 +41,7 @@ topbang-minapp/
 
 ### 逛车 `pages/index/index`
 
-- 顶部店铺品牌区：店名、slogan、车源总数、在售板块数、地址
+- 顶部店铺品牌区：店名、slogan、车源总数、在售板块数、地址；第四个数据格是“公告”入口，点击弹出底部公告层（`rich-text` 渲染后台富文本，图片自动补全地址并限制宽度）
 - 搜索：品牌 / 车型 / 牌照关键词，400ms 防抖
 - 板块横向切换：全部 + 后台启用的板块（求购板块不展示）
 - 六维筛选：牌照地区、价格、车型、年份、里程、排量
@@ -130,6 +130,7 @@ assetBaseUrl: useCloud ? cloudBaseUrl : localBaseUrl
 | 方法 | 路径 | 用途 |
 | --- | --- | --- |
 | GET | `/api/config` | 店铺信息与板块 |
+| GET | `/api/announcement` | 首页公告富文本（`exists=false` 表示未发布） |
 | GET | `/api/vehicles` | 车源列表（板块、关键词、六维筛选、分页） |
 | GET | `/api/vehicles/facets` | 筛选项 |
 | GET | `/api/vehicles/:idOrCode` | 车源详情 |
