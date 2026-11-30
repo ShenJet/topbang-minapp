@@ -1,5 +1,6 @@
 const config = require('./config');
 const { request } = require('./utils/request');
+const imageCache = require('./utils/image-cache');
 
 App({
   globalData: {
@@ -12,6 +13,9 @@ App({
   },
 
   onLaunch() {
+    // 清一次过期的列表缩略图缓存（数量/体积/时间三档上限）
+    imageCache.init();
+
     if (wx.cloud && config.useCloud) {
       try {
         wx.cloud.init({ env: config.cloudEnv, traceUser: true });

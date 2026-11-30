@@ -12,6 +12,7 @@
       mode="aspectFill"
       lazy-load
       binderror="onImageError"
+      bindload="onImageLoad"
     />
     <view wx:else class="cover-empty">
       <view class="empty-car"></view>

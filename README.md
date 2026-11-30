@@ -119,8 +119,11 @@ assetBaseUrl: useCloud ? cloudBaseUrl : localBaseUrl
 - API 请求走 `wx.cloud.callContainer`，请求头带 `X-WX-SERVICE`，不占用小程序 request 合法域名
 - 图片通过 `<image>` 加载；后端默认返回 `/api/uploads/:id`，由 `assetBaseUrl` 拼成云托管域名下的 HTTPS 地址。该地址现在返回长边 1080 的中图（约 150–250KB），原图需 `/api/uploads/:id/orig`
 - 列表卡片 `components/car-card` 优先用 `cover_thumb`（长边 480，约 35KB），缺失或加载失败自动回退 `cover_url`（中图），再失败显示占位图
+- 列表首图会落到本地文件缓存（`utils/image-cache.js`）：最多 300 张 / 30MB / 30 天未访问，超出按最久未用清理到 80%；命中后直接读本地路径，不再产生下载流量
+- 微信自带能力没有“缓存数量 / 留存时长”参数：`<image>` 的 HTTP 缓存由微信管理，`wx.downloadFile` 临时文件也不保证留存，所以过期和上限只能靠上面的本地索引自己管
 - 若改用 HTTP 回退，或出现 COS/CDN 绝对图片地址，需要在小程序后台配置 request 合法域名与 downloadFile 合法域名
-- 若图片地址是 `cos.ap-shanghai.myqcloud.com` 且返回 403，说明桶是私有读；请清空 `COS_PUBLIC_BASE_URL` 改用后端代理，或把桶设为公有读 / 绑定 CDN 域名
+- 图片已可直连 COS（桶 `public-read`，服务端配置 `COS_PUBLIC_BASE_URL`），`<image>` 一般可直接显示；但 `wx.getImageInfo` 预热本地缓存、保存图片需要把 COS 域名加入 **downloadFile 合法域名**
+- 若图片地址是 `cos.ap-shanghai.myqcloud.com` 且返回 403，说明桶是私有读；请清空服务端 `COS_PUBLIC_BASE_URL` 改用后端代理，或把桶设为公有读 / 绑定 CDN 域名
 - 若图片地址是云托管域名但返回 502，检查后端日志中的 `[uploads] COS 读取失败`，以及 `COS_USE_OPEN_API` 与开放接口服务是否配置正确
 
 ## 数据与接口

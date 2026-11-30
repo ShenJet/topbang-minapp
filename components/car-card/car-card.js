@@ -1,3 +1,5 @@
+const imageCache = require('../../utils/image-cache');
+
 Component({
   properties: {
     vehicle: {
@@ -20,11 +22,20 @@ Component({
     applySource(vehicle) {
       const thumb = (vehicle && vehicle.cover_thumb_url) || '';
       const cover = (vehicle && vehicle.cover_url) || '';
+      // 命中本地缓存就直接读文件，没命中先用远端地址，加载完再偷偷存一份
+      this.remoteThumb = thumb;
       this.setData({
         thumbFailed: false,
         broken: false,
-        imgSrc: thumb || cover
+        imgSrc: imageCache.get(thumb) || thumb || cover
       });
+    },
+
+    onImageLoad() {
+      const src = this.remoteThumb;
+      if (!src) return;
+      // 只有当前用的是远端地址才需要预热；已经是本地文件就跳过
+      if (/^https?:\/\//.test(this.data.imgSrc)) imageCache.prefetch(src);
     },
 
     onImageError() {
