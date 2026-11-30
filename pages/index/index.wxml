@@ -29,7 +29,7 @@
         <view class="stat-num">30天</view>
         <view class="stat-label">求购榜单</view>
       </view>
-      <!-- 公告入口：点击弹出店铺公告 -->
+      <!-- 公告入口：点击弹出公告 -->
       <view class="stat-sep"></view>
       <view class="stat stat-tap" bindtap="onAnnouncement">
         <view class="stat-num">公告</view>
@@ -151,14 +151,14 @@
   <view class="ann-sheet" catchtap="noop">
     <view class="ann-head">
       <view>
-        <view class="ann-title">店铺公告</view>
+        <view class="ann-title">公告</view>
         <view wx:if="{{announcementUpdated}}" class="ann-date">更新于 {{announcementUpdated}}</view>
       </view>
       <view class="ann-close" catchtap="closeAnnouncement">×</view>
     </view>
     <scroll-view class="ann-body" scroll-y>
       <rich-text wx:if="{{announcementHtml}}" nodes="{{announcementHtml}}" />
-      <view wx:else class="ann-empty">{{announcementLoaded ? '暂无公告，敬请期待' : '正在加载…'}}</view>
+      <view wx:else class="ann-empty">{{announcementLoaded ? '暂无公告，去看看车吧！' : '正在加载…'}}</view>
     </scroll-view>
     <view class="ann-action" catchtap="closeAnnouncement">知道了</view>
   </view>
