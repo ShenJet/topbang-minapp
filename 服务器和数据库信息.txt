@@ -11,7 +11,7 @@ wx.cloud.callContainer({
   },
   "path": "/api/count",
   "header": {
-    "X-WX-SERVICE": "koa-43g1"
+    "X-WX-SERVICE": "koa-k0pc"
   },
   "method": "POST",
   "data": {
@@ -20,7 +20,7 @@ wx.cloud.callContainer({
 })
 
 微信云托管 后台
-https://cloud.weixin.qq.com/cloudrun/service/koa-43g1
+https://cloud.weixin.qq.com/cloudrun/service/koa-k0pc-004
 
 数据库
 外网地址： sh-cynosdbmysql-grp-m2a5a95g.sql.tencentcdb.com:29890
