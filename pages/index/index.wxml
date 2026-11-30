@@ -55,7 +55,7 @@
 
   <scroll-view class="board-scroll" scroll-x enable-flex show-scrollbar="{{false}}">
     <view class="board-row">
-      <!-- <view class="board-chip {{boardKey === '' ? 'on' : ''}}" data-key="" bindtap="onBoard">全部</view> -->
+      <view class="board-chip {{boardKey === '' ? 'on' : ''}}" data-key="" bindtap="onBoard">全部</view>
       <view
         wx:for="{{boards}}"
         wx:key="key"
