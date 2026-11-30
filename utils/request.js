@@ -101,7 +101,7 @@ function cloudCall(path, method, data, header) {
 function httpCall(path, method, data, header) {
   return new Promise((resolve, reject) => {
     wx.request({
-      url: config.apiBaseUrl + path,
+      url: String(config.apiBaseUrl || '').replace(/\/+$/, '') + path,
       method,
       data: method === 'GET' ? undefined : data,
       header: Object.assign({ 'content-type': 'application/json' }, header || {}),

@@ -22,7 +22,7 @@ const localBaseUrl = 'http://127.0.0.1:3000';
 
 module.exports = {
   cloudEnv: 'prod-d9gqon58692ae91cf',
-  cloudService: 'koa-43g1',
+  cloudService: 'koa-k0pc',
   useCloud,
 
   // request.js 在云托管调用失败时会回退到 apiBaseUrl，所以这里也必须用云端域名。
