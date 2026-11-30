@@ -102,7 +102,7 @@ const cloudBaseUrl = 'https://koa-k0pc-345809-11-1529810308.sh.run.tcloudbase.co
 
 
 cloudEnv: 'prod-d9gqon58692ae91cf',
-cloudService: 'koa-43g1',
+cloudService: 'koa-k0pc',
 useCloud,
 apiBaseUrl: useCloud ? cloudBaseUrl : localBaseUrl,
 assetBaseUrl: useCloud ? cloudBaseUrl : localBaseUrl
