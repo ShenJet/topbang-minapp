@@ -11,6 +11,9 @@ function normalizeVehicle(raw) {
   if (!raw) return null;
   const rawImages = Array.isArray(raw.images) ? raw.images : [];
   const images = rawImages.map(assetUrl).filter(Boolean);
+  // 详情页全屏预览用原图；后端未返回时回退中图
+  const rawOrig = Array.isArray(raw.images_orig) ? raw.images_orig : [];
+  const imagesOrig = rawOrig.map(assetUrl).filter(Boolean);
   const cover = raw.cover ? assetUrl(raw.cover) : images[0] || '';
   // 列表卡片用的小图（后端生成，长边 480）；缺失时回退 cover（cover 本身已是 1080 中图）
   const coverThumb = raw.cover_thumb ? assetUrl(raw.cover_thumb) : '';
@@ -23,6 +26,7 @@ function normalizeVehicle(raw) {
 
   return Object.assign({}, raw, {
     images_full: images,
+    images_orig: imagesOrig.length ? imagesOrig : images,
     cover_url: cover,
     cover_thumb_url: coverThumb,
     list_cover_url: coverThumb || cover,

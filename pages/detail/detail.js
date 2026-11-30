@@ -2,6 +2,7 @@ const app = getApp();
 const { request } = require('../../utils/request');
 const { normalizeVehicle } = require('../../utils/mapper');
 const favorites = require('../../utils/favorites');
+const imageCache = require('../../utils/image-cache');
 
 // 与后端 src/ratings.js 的 key 保持一致；label 以后端返回为准
 const RATING_OPTIONS = [
@@ -172,11 +173,65 @@ Page({
 
   onPreview() {
     const vehicle = this.data.vehicle;
-    const images = (vehicle && vehicle.images_full) || [];
-    if (!images.length) return;
+    const mids = (vehicle && vehicle.images_full) || [];
+    if (!mids.length || this.previewing) return;
+
+    const origs = (vehicle && vehicle.images_orig && vehicle.images_orig.length)
+      ? vehicle.images_orig
+      : mids;
+    const index = Math.min(Math.max(this.data.currentImage || 0, 0), mids.length - 1);
+    const orig = origs[index] || '';
+
+    // 后端没给原图（或不是 http 地址）时维持中图预览
+    if (!orig || !/^https?:\/\//i.test(orig)) {
+      this.openPreview(mids, index);
+      return;
+    }
+
+    const cached = imageCache.getOriginal(orig);
+    if (cached) {
+      this.openPreview(origs, index, cached);
+      return;
+    }
+
+    // 首次看原图：先从 COS 直链下载并落到本地缓存，之后再看直接读文件
+    this.previewing = true;
+    wx.showLoading({ title: '加载原图…', mask: true });
+    imageCache.prefetchOriginal(orig)
+      .then((local) => {
+        wx.hideLoading();
+        this.previewing = false;
+        if (local) {
+          this.openPreview(origs, index, local);
+        } else {
+          wx.showToast({ title: '原图加载失败，先看中图', icon: 'none' });
+          this.openPreview(mids, index);
+        }
+      })
+      .catch(() => {
+        wx.hideLoading();
+        this.previewing = false;
+        this.openPreview(mids, index);
+      });
+  },
+
+  openPreview(urls, index, localPath) {
+    const list = (urls || []).slice();
+    if (!list.length) return;
+    const safeIndex = Math.min(Math.max(index || 0, 0), list.length - 1);
+    const remote = list[safeIndex];
+    if (localPath) list[safeIndex] = localPath;
+
+    const fallback = () => {
+      if (localPath && remote && remote !== localPath) {
+        wx.previewImage({ current: remote, urls });
+      }
+    };
+
     wx.previewImage({
-      current: images[this.data.currentImage] || images[0],
-      urls: images
+      current: localPath || remote,
+      urls: list,
+      fail: fallback
     });
   },
 
