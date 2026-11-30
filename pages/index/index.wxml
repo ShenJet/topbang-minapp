@@ -8,7 +8,7 @@
         </view>
         <view class="brand-text">
           <view class="store-name">{{store.name || '掏棒的车库'}}</view>
-          <view class="store-slogan">{{store.slogan || '苏州 · 二手车精选'}}</view>
+          <view class="store-slogan">{{store.slogan || '专注老轱辘棒子'}}</view>
         </view>
       </view>
       <view class="hero-badge">精选车源</view>
